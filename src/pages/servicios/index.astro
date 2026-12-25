@@ -7,18 +7,17 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Servicios de psicología — Beta 8 Center',
-  url: `${SITE.url}/servicios`,
+  url: `${SITE.url}/servicios/`,
   itemListElement: SERVICIOS.map((s, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     item: {
       '@type': 'Service',
       name: s.titulo,
-      url: `${SITE.url}/servicios/${s.slug}`,
+      url: `${SITE.url}/servicios/${s.slug}/`,
       description: s.descripcionBreve,
       provider: {
-        '@type': 'LocalBusiness',
-        name: SITE.name,
+        '@id': SITE.businessId,
       },
     },
   })),
@@ -35,9 +34,13 @@ const iconPaths: Record<string, string> = {
 ---
 
 <Layout
-  title="Servicios de psicología"
+  title="Servicios y tarifas de psicología Valencia"
   description={`Servicios psicológicos en Valencia: terapia individual, infanto-juvenil, online, neurodivergencia, orientación familiar y terapia familiar. ${SITE.psychologist}, ${SITE.credential}.`}
   schema={schema}
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Servicios', path: '/servicios' },
+  ]}
 >
 
   <!-- ── Cabecera de página ── -->

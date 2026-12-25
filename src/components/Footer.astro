@@ -48,9 +48,20 @@ import { SITE, SERVICIOS, withBase } from '../config/site';
           </div>
         </address>
 
-        <!-- RRSS — estructura preparada; activar al tener perfiles -->
-        <div class="mt-6 flex items-center gap-1" aria-label="Redes sociales">
-          <span class="text-cream/40 text-xs italic">Redes sociales próximamente</span>
+        <!-- Ficha oficial de Google Maps -->
+        <div class="mt-6 flex items-center gap-2">
+          <a
+            href={SITE.mapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs font-medium text-cream/80 hover:text-cream underline underline-offset-4 transition-colors"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Ver ficha y reseñas en Google Maps
+          </a>
         </div>
       </div>
 

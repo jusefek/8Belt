@@ -1,16 +1,27 @@
 ---
 // "¿Te sientes identificado/a con algo de esto?" — listado definitivo aportado por el centro
 // (sintomas.pdf). Cada tarjeta lleva un título y una frase en primera persona.
-import { SITE } from '../../config/site';
+import { SITE, withBase } from '../../config/site';
 
 type Situacion = { titulo: string; frase: string };
-type Grupo = { id: string; titulo: string; icono: string; situaciones: Situacion[] };
+type EnlaceServicio = { label: string; path: string };
+type Grupo = {
+  id: string;
+  titulo: string;
+  icono: string;
+  enlaces: EnlaceServicio[];
+  situaciones: Situacion[];
+};
 
 const grupos: Grupo[] = [
   {
     id: 'adultos',
     titulo: 'Para ti · Adultos',
     icono: 'person',
+    enlaces: [
+      { label: 'Terapia individual', path: '/servicios/terapia-individual' },
+      { label: 'Terapia online', path: '/servicios/terapia-online' },
+    ],
     situaciones: [
       { titulo: 'Ansiedad y estrés', frase: 'Mi cabeza no para y me cuesta desconectar.' },
       { titulo: 'Tristeza y desánimo', frase: 'Nada me ilusiona como antes.' },
@@ -27,6 +38,9 @@ const grupos: Grupo[] = [
     id: 'infanto-juvenil',
     titulo: 'Niños y adolescentes',
     icono: 'child',
+    enlaces: [
+      { label: 'Terapia infanto-juvenil', path: '/servicios/terapia-infanto-juvenil' },
+    ],
     situaciones: [
       { titulo: 'Miedos, preocupaciones y fobias', frase: 'Le cuesta dormir solo o ir al colegio por miedo.' },
       { titulo: 'Explosiones emocionales y rabietas', frase: 'Se desborda y no sabemos cómo calmarle.' },
@@ -38,6 +52,10 @@ const grupos: Grupo[] = [
     id: 'familia',
     titulo: 'Familia',
     icono: 'family',
+    enlaces: [
+      { label: 'Terapia familiar', path: '/servicios/terapia-familiar' },
+      { label: 'Orientación a padres', path: '/servicios/orientacion-padres' },
+    ],
     situaciones: [
       { titulo: 'Conflictos y desafío en casa', frase: 'Cada día es una batalla.' },
       { titulo: 'Separación y reorganización familiar', frase: 'Queremos que los niños lo vivan lo mejor posible.' },
@@ -48,6 +66,9 @@ const grupos: Grupo[] = [
     id: 'neurodivergencia',
     titulo: 'Neurodivergencia · TDAH, TEA y altas capacidades',
     icono: 'brain',
+    enlaces: [
+      { label: 'Ver servicio de neurodivergencia', path: '/servicios/neurodivergencia' },
+    ],
     situaciones: [
       { titulo: 'Ya tengo mi diagnóstico', frase: 'Quiero trabajar mi ansiedad, mi autoestima o mi organización.' },
       { titulo: 'Familias neurodivergentes', frase: 'Tenemos un hijo neurodivergente y necesitamos herramientas.' },
@@ -82,23 +103,36 @@ const iconos: Record<string, string> = {
     <div class="space-y-12 lg:space-y-14">
       {grupos.map((grupo) => (
         <div role="group" aria-labelledby={`grupo-${grupo.id}`}>
-          <div class="flex items-center gap-3 pb-3 mb-5 border-b border-sand">
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#3F5A45"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="shrink-0"
-              aria-hidden="true"
-              set:html={iconos[grupo.icono]}
-            />
-            <h3 id={`grupo-${grupo.id}`} class="font-serif text-bark text-xl sm:text-2xl font-medium">
-              {grupo.titulo}
-            </h3>
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-5 border-b border-sand">
+            <div class="flex items-center gap-3">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#3F5A45"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0"
+                aria-hidden="true"
+                set:html={iconos[grupo.icono]}
+              />
+              <h3 id={`grupo-${grupo.id}`} class="font-serif text-bark text-xl sm:text-2xl font-medium">
+                {grupo.titulo}
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              {grupo.enlaces.map((enlace) => (
+                <a
+                  href={withBase(enlace.path)}
+                  class="inline-flex items-center gap-1 font-sans text-xs sm:text-sm font-semibold text-forest hover:text-forest-dark underline underline-offset-4 transition-colors"
+                >
+                  {enlace.label}
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
           </div>
 
           <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">

@@ -13,30 +13,48 @@ import { SITE, SERVICIOS } from '../config/site';
 const schema = {
   '@context': 'https://schema.org',
   '@type': ['Psychologist', 'LocalBusiness'],
+  '@id': SITE.businessId,
   name: SITE.name,
   description: SITE.description,
-  url: SITE.url,
+  url: `${SITE.url}/`,
   logo: new URL(SITE.logo, SITE.url).href,
   image: new URL(SITE.photo, SITE.url).href,
   telephone: SITE.phoneRaw,
   email: SITE.email,
+  hasMap: SITE.mapsLink,
+  sameAs: [SITE.mapsLink],
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.address,
     addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    postalCode: SITE.postalCode,
     addressCountry: 'ES',
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.latitude,
+    longitude: SITE.geo.longitude,
+  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: SITE.city,
+    },
+    {
+      '@type': 'Place',
+      name: `${SITE.neighborhood}, ${SITE.city}`,
+    },
+  ],
   priceRange: `${SITE.priceSesion}€–${SITE.priceFamiliar}€`,
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Bizum, Transferencia bancaria, Efectivo',
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    description: 'Atención con cita previa. Horario por confirmar.',
-  },
   employee: {
     '@type': 'Person',
+    '@id': SITE.personId,
     name: SITE.psychologist,
     jobTitle: SITE.credential,
+    url: `${SITE.url}/sobre-la-consulta/`,
     email: SITE.email,
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -45,6 +63,7 @@ const schema = {
       recognizedBy: {
         '@type': 'Organization',
         name: SITE.colegio,
+        url: SITE.copcvUrl,
       },
     },
   },
@@ -58,7 +77,7 @@ const schema = {
       item: {
         '@type': 'Service',
         name: s.titulo,
-        url: `${SITE.url}/servicios/${s.slug}`,
+        url: `${SITE.url}/servicios/${s.slug}/`,
         description: s.descripcionBreve,
       },
     })),
@@ -67,7 +86,7 @@ const schema = {
 ---
 
 <Layout
-  title="Centro de psicología en Valencia"
+  title="Psicólogo en Valencia (Extramurs)"
   description={SITE.description}
   schema={schema}
 >

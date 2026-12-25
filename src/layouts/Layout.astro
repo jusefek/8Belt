@@ -6,11 +6,17 @@ import WhatsAppSticky from '../components/WhatsAppSticky.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { SITE, withBase } from '../config/site';
 
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  schema?: Record<string, unknown>;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbs?: BreadcrumbItem[];
   noIndex?: boolean;
 }
 
@@ -19,12 +25,37 @@ const {
   description = SITE.description,
   ogImage = SITE.ogImage,
   schema,
+  breadcrumbs,
   noIndex = false,
 } = Astro.props;
 
 const pageTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
-const ogImageURL = new URL(ogImage, Astro.site ?? SITE.url);
+const siteOrigin = Astro.site ?? new URL(`${SITE.url}/`);
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ogImageURL = new URL(ogImage, siteOrigin);
+
+// Evitar indexación en entornos de pruebas (ej. GitHub Pages hsmarinbaixauli.github.io/8Belt)
+const isNonProductionHost = !siteOrigin.hostname.endsWith('beta8center.com');
+const shouldNoIndex = noIndex || isNonProductionHost;
+
+const breadcrumbSchema = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        item: new URL(withBase(item.path), siteOrigin).href,
+      })),
+    }
+  : null;
+
+const schemas: Record<string, unknown>[] = [
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+];
+const ga4Id = SITE.ga4Id;
 ---
 
 <!doctype html>
@@ -38,7 +69,7 @@ const ogImageURL = new URL(ogImage, Astro.site ?? SITE.url);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -63,9 +94,9 @@ const ogImageURL = new URL(ogImage, Astro.site ?? SITE.url);
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
 
     <!-- Schema.org JSON-LD -->
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    )}
+    {schemas.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
   </head>
   <body>
     <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -79,5 +110,64 @@ const ogImageURL = new URL(ogImage, Astro.site ?? SITE.url);
     <Footer />
     <CookieBanner />
     <WhatsAppSticky />
+
+    <!-- Analítica GA4 condicionada al consentimiento RGPD + eventos de leads -->
+    <script is:inline define:vars={{ ga4Id }}>
+      (function () {
+        var gaLoaded = false;
+
+        function loadGA4() {
+          if (!ga4Id || gaLoaded) return;
+          gaLoaded = true;
+
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+          document.head.appendChild(script);
+
+          window.gtag('js', new Date());
+          window.gtag('config', ga4Id, { anonymize_ip: true });
+        }
+
+        window.beta8TrackEvent = function (eventName, params) {
+          if (!ga4Id || !gaLoaded || typeof window.gtag !== 'function') return;
+          window.gtag('event', eventName, params || {});
+        };
+
+        if (localStorage.getItem('beta8_cookies') === 'accepted') {
+          loadGA4();
+        }
+
+        window.addEventListener('cookieConsent', function (e) {
+          if (e && e.detail && e.detail.accepted) {
+            loadGA4();
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target || typeof target.closest !== 'function') return;
+          var link = target.closest('a[href]');
+          if (!link) return;
+          var href = link.getAttribute('href') || '';
+          if (href.indexOf('wa.me') !== -1) {
+            window.beta8TrackEvent('click_whatsapp', {
+              link_url: href,
+              page_path: window.location.pathname,
+            });
+          } else if (href.indexOf('tel:') === 0) {
+            window.beta8TrackEvent('click_telefono', {
+              link_url: href,
+              page_path: window.location.pathname,
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

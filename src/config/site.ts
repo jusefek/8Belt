@@ -4,8 +4,14 @@ export const withBase = (path: string) => {
   const base = import.meta.env.BASE_URL.endsWith('/')
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
-  const cleanPath = path.replace(/^\//, '');
-  return `${base}${cleanPath}`;
+  const [rawPath, hash] = path.split('#');
+  const cleanPath = rawPath.replace(/^\//, '');
+  const isAsset = /\.[a-z0-9]+$/i.test(cleanPath);
+  const normalized =
+    !cleanPath || isAsset || cleanPath.endsWith('/')
+      ? cleanPath
+      : `${cleanPath}/`;
+  return `${base}${normalized}${hash ? `#${hash}` : ''}`;
 };
 
 export const SITE = {
@@ -15,6 +21,7 @@ export const SITE = {
   colegiadoNum: 'CV17765',
   colegio: 'Colegio Oficial de Psicólogos de la Comunitat Valenciana',
   colegioSiglas: 'COPCV',
+  copcvUrl: 'https://www.cop-cv.org/',
   colegiadoImg: withBase('/colegiado-santiago-navarro.jpg'),
   colegiadoImgAlt:
     'Sello del Colegio Oficial de Psicólogos de la Comunitat Valenciana acreditando a Santiago Navarro como colegiado CV17765',
@@ -28,28 +35,42 @@ export const SITE = {
   email: 'beta8center@gmail.com',
   whatsappMsg: 'Hola%2C%20me%20gustar%C3%ADa%20pedir%20m%C3%A1s%20informaci%C3%B3n.',
 
-  // Sede
+  // Sede (NAP unificado)
   address: 'C/ Gandía 10',
+  neighborhood: 'Extramurs',
+  postalCode: '46007',
   city: 'Valencia',
-  addressFull: 'C/ Gandía 10, Valencia',
+  region: 'Valencia',
+  addressFull: 'C/ Gandía 10, Extramurs, 46007 Valencia',
+  geo: {
+    latitude: 39.4688416,
+    longitude: -0.3834492,
+  },
   localFoto: withBase('/fotos/local-beta8-900.webp'),
   localFoto600: withBase('/fotos/local-beta8-600.webp'),
   localFotoAlt:
     'Fachada del centro Beta 8 Psicología en la calle Gandía de Valencia, con el rótulo de servicios junto a la puerta',
   mapsEmbedSrc:
-    'https://maps.google.com/maps?q=Calle+Gandia+10+Valencia+Spain&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  mapsLink: 'https://maps.google.com/?q=C%2F+Gand%C3%ADa+10%2C+Valencia%2C+Espa%C3%B1a',
+    'https://maps.google.com/maps?q=Calle+Gandia+10+46007+Valencia+Spain&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  // Sustituir por el enlace directo de la ficha oficial (maps.app.goo.gl / cid) cuando se apruebe GBP
+  mapsLink:
+    'https://www.google.com/maps/search/?api=1&query=Beta+8+Center+Carrer+de+Gandia+10+46007+Valencia',
 
   // SEO / Open Graph
   // URL pública de la web: sale de `site` + `base` en astro.config.mjs (sin barra final)
   url: new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, ''),
+  businessId: `${new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, '')}/#business`,
+  personId: `${new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, '')}/#psychologist`,
   ogImage: withBase('/og-beta8.jpg'),
   logo: withBase('/marca/logo-beta8-principal.png'),
   photo: withBase('/fotos/santiago-navarro-retrato-900.webp'),
 
+  // Analítica (GA4): Measurement ID de la propiedad Beta 8 Center
+  ga4Id: import.meta.env.PUBLIC_GA4_ID ?? 'G-EPGTE1E2KS',
+
   // Legal — titular: persona física (sin NIF publicado, a petición del cliente)
   fiscalName: 'Santiago Navarro Zamora',
-  fiscalAddress: 'C/ Gandía 10, Valencia',
+  fiscalAddress: 'C/ Gandía 10, Extramurs, 46007 Valencia',
 
   // Formulario de contacto — Web3Forms reenvía cada mensaje a beta8center@gmail.com
   // (la clave es pública por diseño: solo sirve para enviar a ese correo)

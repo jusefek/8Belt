@@ -37,6 +37,8 @@ export type BloqueCierre = {
 export type ServicioDetalle = {
   slug: string;
   titulo: string;
+  /** Título optimizado para Google (<title>), sin cambiar el H1 visible. */
+  seoTitle?: string;
   subtitulo: string;
   descripcionIntro: string[];
   /** Etiquetas destacadas intercaladas tras la introducción (p. ej. los perfiles). */
@@ -61,6 +63,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'terapia-individual',
     titulo: 'Terapia individual',
+    seoTitle: 'Psicólogo para adultos en Valencia',
     subtitulo: 'Un espacio para comprender lo que estás viviendo',
     descripcionIntro: [
       'En determinados momentos de la vida podemos sentir que las herramientas que siempre nos habían funcionado dejan de ser suficientes. La ansiedad, el estrés, la tristeza, la inseguridad o los problemas en las relaciones pueden acabar afectando a nuestro bienestar y hacer que el día a día resulte cada vez más difícil.',
@@ -95,6 +98,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'terapia-infanto-juvenil',
     titulo: 'Terapia infanto-juvenil',
+    seoTitle: 'Psicólogo infantil y adolescentes Valencia',
     subtitulo: 'Acompañando el desarrollo emocional de niños y adolescentes',
     descripcionIntro: [
       'La infancia y la adolescencia son etapas de grandes cambios, aprendizajes y desafíos. Durante este proceso pueden aparecer dificultades emocionales, conductuales, sociales o académicas que afecten al bienestar del menor y al funcionamiento de toda la familia. En muchas ocasiones, detrás de una conducta desafiante, un bajo rendimiento escolar o un cambio en el estado de ánimo existe un malestar que el niño o adolescente todavía no sabe expresar.',
@@ -132,6 +136,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'terapia-online',
     titulo: 'Terapia online',
+    seoTitle: 'Psicólogo online · Terapia psicológica',
     subtitulo: 'La misma calidad terapéutica, estés donde estés',
     descripcionIntro: [
       'La terapia online permite acceder a un tratamiento psicológico de calidad desde cualquier lugar, manteniendo la misma rigurosidad, confidencialidad y eficacia que la modalidad presencial. Gracias a la videollamada, es posible realizar un proceso terapéutico cómodo y flexible, adaptado a tu ritmo de vida.',
@@ -165,6 +170,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'neurodivergencia',
     titulo: 'Neurodivergencia',
+    seoTitle: 'TDAH, TEA y Altas Capacidades Valencia',
     subtitulo: 'Comprender tu forma de funcionar es el primer paso para empezar a cuidarte',
     descripcionIntro: [
       'No existe una única forma de pensar, aprender, concentrarse, comunicarse o relacionarse con el mundo.',
@@ -351,6 +357,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'orientacion-padres',
     titulo: 'Orientación a madres y padres',
+    seoTitle: 'Orientación a padres en Valencia',
     subtitulo: 'Herramientas para comprender, acompañar y educar mejor',
     descripcionIntro: [
       'La crianza puede plantear situaciones difíciles y, en ocasiones, no siempre sabemos cómo responder ante determinados comportamientos o conflictos.',
@@ -385,6 +392,7 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
   {
     slug: 'terapia-familiar',
     titulo: 'Terapia familiar',
+    seoTitle: 'Psicólogo y terapia familiar Valencia',
     subtitulo: 'Mejorar la comunicación para fortalecer las relaciones',
     descripcionIntro: [
       'Cuando una familia atraviesa un momento complicado, el malestar suele afectar a todos sus miembros. Los conflictos mantenidos, las dificultades de comunicación o los cambios importantes pueden generar un clima de tensión que repercute en el bienestar de toda la familia.',

@@ -6,19 +6,34 @@ import { SITE, withBase } from '../config/site';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': SITE.personId,
   name: SITE.psychologist,
   jobTitle: SITE.credential,
-  url: `${SITE.url}/sobre-la-consulta`,
+  url: `${SITE.url}/sobre-la-consulta/`,
   image: new URL(SITE.photo, SITE.url).href,
   email: SITE.email,
   telephone: SITE.phoneRaw,
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Colegiación profesional',
+    identifier: SITE.colegiadoNum,
+    recognizedBy: {
+      '@type': 'Organization',
+      name: SITE.colegio,
+      url: SITE.copcvUrl,
+    },
+  },
   worksFor: {
-    '@type': 'LocalBusiness',
+    '@type': ['Psychologist', 'LocalBusiness'],
+    '@id': SITE.businessId,
     name: SITE.name,
+    url: `${SITE.url}/`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address,
       addressLocality: SITE.city,
+      addressRegion: SITE.region,
+      postalCode: SITE.postalCode,
       addressCountry: 'ES',
     },
   },
@@ -29,6 +44,7 @@ const schema = {
     'Psicología Clínica',
     'TDAH',
     'Trastorno del Espectro Autista',
+    'Altas Capacidades',
     'Terapia familiar',
     'Psicología infanto-juvenil',
   ],
@@ -50,9 +66,13 @@ const formacion: { titulo: string; centro?: string; descripcion?: string }[] = [
 ---
 
 <Layout
-  title="Sobre la consulta"
+  title="Santiago Navarro · Psicólogo en Valencia"
   description={`Conoce a ${SITE.psychologist}, ${SITE.credential} en Valencia. Mi enfoque, formación y forma de trabajar en Beta 8 Center.`}
   schema={schema}
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Sobre la consulta', path: '/sobre-la-consulta' },
+  ]}
 >
 
   <!-- ── Hero / Intro ── -->
@@ -122,8 +142,15 @@ const formacion: { titulo: string; centro?: string; descripcion?: string }[] = [
             <div>
               <p class="eyebrow mb-1.5">Colegiado nº {SITE.colegiadoNum}</p>
               <p class="text-clay text-xs leading-snug">
-                {SITE.colegio} ({SITE.colegioSiglas}). Puedes verificar la colegiación en el
-                registro oficial del colegio.
+                {SITE.colegio} ({SITE.colegioSiglas}). Puedes verificar la colegiación en el{' '}
+                <a
+                  href={SITE.copcvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark"
+                >
+                  registro oficial del {SITE.colegioSiglas}
+                </a>.
               </p>
             </div>
           </div>
@@ -146,7 +173,17 @@ const formacion: { titulo: string; centro?: string; descripcion?: string }[] = [
             Mi enfoque parte de la Terapia Cognitivo-Conductual, el modelo psicológico con mayor respaldo científico para el tratamiento de numerosos problemas emocionales y psicológicos. Sin embargo, entiendo la psicología como una disciplina en constante evolución. Por ello, integro técnicas procedentes de otros enfoques que creo que puedan aportar un beneficio real a la persona, buscando ofrecer una intervención flexible, rigurosa y adaptada a cada caso.
           </p>
           <p>
-            A lo largo de mi trayectoria profesional he acompañado a personas adultas, niños y adolescentes en el abordaje de dificultades como la ansiedad, la depresión, el trastorno obsesivo-compulsivo (TOC), las fobias, los problemas de autoestima, las dificultades de regulación emocional y los conflictos personales y familiares. Asimismo, una parte importante de mi trabajo está centrada en la evaluación e intervención con personas neurodivergentes, especialmente en perfiles de Trastorno por Déficit de Atención e Hiperactividad (TDAH), Trastorno del Espectro Autista (TEA) y altas capacidades.
+            A lo largo de mi trayectoria profesional he acompañado a{' '}
+            <a href={withBase('/servicios/terapia-individual')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">personas adultas</a>,{' '}
+            <a href={withBase('/servicios/terapia-infanto-juvenil')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">niños y adolescentes</a>{' '}
+            en el abordaje de dificultades como la ansiedad, la depresión, el trastorno obsesivo-compulsivo (TOC), las fobias, los problemas de autoestima, las dificultades de regulación emocional y los conflictos personales y{' '}
+            <a href={withBase('/servicios/terapia-familiar')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">familiares</a>,
+            además de ofrecer{' '}
+            <a href={withBase('/servicios/orientacion-padres')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">orientación a madres y padres</a>{' '}
+            y sesiones de{' '}
+            <a href={withBase('/servicios/terapia-online')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">terapia online</a>.
+            Asimismo, una parte importante de mi trabajo está centrada en el acompañamiento e intervención con personas{' '}
+            <a href={withBase('/servicios/neurodivergencia')} class="text-forest font-medium underline underline-offset-2 hover:text-forest-dark">neurodivergentes (TDAH, TEA y altas capacidades)</a>.
           </p>
           <p>
             Entiendo que ejercer como psicólogo sanitario implica una responsabilidad que va más allá de la consulta. La investigación avanza continuamente y considero imprescindible mantener una formación constante para ofrecer intervenciones actualizadas, eficaces y basadas en la mejor evidencia científica disponible.

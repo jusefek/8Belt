@@ -5,26 +5,34 @@ import { SITE, withBase } from '../config/site';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': ['Psychologist', 'LocalBusiness'],
-  name: SITE.name,
-  url: `${SITE.url}/contacto`,
-  telephone: SITE.phoneRaw,
-  email: SITE.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address,
-    addressLocality: SITE.city,
-    addressCountry: 'ES',
-  },
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      telephone: SITE.phoneRaw,
-      email: SITE.email,
-      availableLanguage: 'Spanish',
+  '@type': 'ContactPage',
+  name: `Contacto y cita previa — ${SITE.name}`,
+  url: `${SITE.url}/contacto/`,
+  mainEntity: {
+    '@type': ['Psychologist', 'LocalBusiness'],
+    '@id': SITE.businessId,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    telephone: SITE.phoneRaw,
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address,
+      addressLocality: SITE.city,
+      addressRegion: SITE.region,
+      postalCode: SITE.postalCode,
+      addressCountry: 'ES',
     },
-  ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        telephone: SITE.phoneRaw,
+        email: SITE.email,
+        availableLanguage: 'Spanish',
+      },
+    ],
+  },
 };
 
 const canales = [
@@ -62,9 +70,13 @@ const iconos: Record<string, string> = {
 ---
 
 <Layout
-  title="Contacto y cita previa"
+  title="Cita previa · Psicólogo Extramurs Valencia"
   description={`Contacta con ${SITE.name} para pedir cita con ${SITE.psychologist}. WhatsApp, teléfono y email. Atención presencial en Valencia y online.`}
   schema={schema}
+  breadcrumbs={[
+    { name: 'Inicio', path: '/' },
+    { name: 'Contacto', path: '/contacto' },
+  ]}
 >
 
   <!-- ── Cabecera ── -->
@@ -389,6 +401,10 @@ const iconos: Record<string, string> = {
       }
       form.reset();
       showStatus(true, 'Mensaje enviado. Gracias por escribirnos: te responderemos lo antes posible.');
+      (window as Window & { beta8TrackEvent?: (name: string, params?: Record<string, unknown>) => void }).beta8TrackEvent?.('envio_formulario', {
+        form_id: 'contacto-form',
+        page_path: window.location.pathname,
+      });
     } catch (err) {
       console.error('[contacto] Error al enviar el formulario', err);
       showStatus(
