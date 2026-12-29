@@ -69,6 +69,7 @@ const ga4Id = SITE.ga4Id;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
+    <link rel="alternate" type="text/plain" href={withBase('/llms.txt')} title="Resumen para modelos de IA (llms.txt)" />
     {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Open Graph -->

@@ -1,4 +1,5 @@
 # Configuración para Hostinger (servidor Apache/LiteSpeed)
+AddDefaultCharset UTF-8
 
 # Página 404 propia
 ErrorDocument 404 /404.html
