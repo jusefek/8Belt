@@ -423,6 +423,36 @@ export const SERVICIOS_DETALLE: ServicioDetalle[] = [
     metaDescription:
       'Terapia familiar en Valencia. Conflictos, comunicación, separación, duelo y crisis familiares. Espacio donde toda la familia trabaja conjuntamente. Santiago Navarro, Psicólogo General Sanitario.',
   },
+  {
+    slug: 'estimulacion-cognitiva-funciones-ejecutivas',
+    titulo: 'Estimulación cognitiva y funciones ejecutivas',
+    seoTitle: 'Estimulación cognitiva y funciones ejecutivas Valencia',
+    subtitulo: 'Entrenar cómo atiendes, recuerdas y te organizas',
+    descripcionIntro: [
+      'Las funciones ejecutivas son las habilidades mentales que nos permiten concentrarnos, recordar información importante, planificar tareas, adaptarnos a los cambios y regular nuestros impulsos. Cuando alguna de estas áreas se ve sobrecargada o presenta dificultades, tareas cotidianas como estudiar, organizarse en el trabajo o terminar lo que se empieza pueden volverse agotadoras.',
+      'En nuestras sesiones de estimulación cognitiva y entrenamiento en funciones ejecutivas trabajamos de forma práctica y estructurada con ejercicios adaptados a tu perfil y a tu edad, combinándolos con estrategias reales que puedas trasladar a tu día a día.',
+      'Este servicio está dirigido tanto a personas con diagnóstico previo (como TDAH u otros perfiles de neurodesarrollo) como a niños, adolescentes y adultos sin diagnóstico que desean mejorar su atención, memoria, planificación y rendimiento cotidiano.',
+    ],
+    quePodemosTrabajar: [
+      'Atención sostenida y selectiva',
+      'Memoria de trabajo',
+      'Velocidad de procesamiento',
+      'Planificación y organización diaria',
+      'Gestión del tiempo y priorización',
+      'Flexibilidad cognitiva y mental',
+      'Control de impulsos e inhibición',
+      'Hábitos de estudio y rendimiento académico',
+      'Inicio y finalización de tareas',
+      'Estrategias compensatorias para el día a día',
+    ],
+    comoProceso:
+      'Comenzamos identificando qué funciones cognitivas y ejecutivas presentan mayor dificultad en tu rutina (estudios, trabajo o vida diaria). A partir de ahí diseñamos sesiones prácticas, progresivas y adaptadas a tu ritmo, combinando entrenamiento cognitivo específico con herramientas concretas de organización y planificación. (Nota: este servicio es de intervención y entrenamiento; no realizamos evaluaciones diagnósticas con informe).',
+    porQueIniciar:
+      'Muchas personas ya cuentan con un diagnóstico —o simplemente notan que les cuesta concentrarse, recordar o planificarse— y necesitan un espacio práctico donde entrenar estas habilidades sin sentirse juzgadas. Trabajar las funciones ejecutivas de forma guiada reduce la frustración diaria y aporta autonomía real.',
+    precio: 40,
+    metaDescription:
+      'Sesiones de estimulación cognitiva y funciones ejecutivas en Valencia (40 €). Atención, memoria, velocidad de procesamiento, flexibilidad mental y control de impulsos en Beta 8 Center.',
+  },
 ];
 
 export function getServicioBySlug(slug: string): ServicioDetalle | undefined {

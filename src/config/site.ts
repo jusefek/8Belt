@@ -42,6 +42,7 @@ export const SITE = {
   city: 'Valencia',
   region: 'Valencia',
   addressFull: 'C/ Gandía 10, Extramurs, 46007 Valencia',
+  hours: 'Lunes a viernes, de 16:00 a 20:30 (con cita previa)',
   geo: {
     latitude: 39.4688416,
     longitude: -0.3834492,
@@ -52,9 +53,10 @@ export const SITE = {
     'Fachada del centro Beta 8 Psicología en la calle Gandía de Valencia, con el rótulo de servicios junto a la puerta',
   mapsEmbedSrc:
     'https://maps.google.com/maps?q=Calle+Gandia+10+46007+Valencia+Spain&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  // Sustituir por el enlace directo de la ficha oficial (maps.app.goo.gl / cid) cuando se apruebe GBP
   mapsLink:
-    'https://www.google.com/maps/search/?api=1&query=Beta+8+Center+Carrer+de+Gandia+10+46007+Valencia',
+    'https://www.google.com/maps/place/Beta+8+center/@39.4688416,-0.3834492,17z/data=!3m1!4b1!4m6!3m5!1s0xd604fefdfb9a383:0xf62f5e1e5adc72f9!8m2!3d39.4688416!4d-0.3834492!16s%2Fg%2F11_22jpr0w',
+  googleRating: 4.9,
+  googleReviewCount: 18,
 
   // SEO / Open Graph
   // URL pública de la web: sale de `site` + `base` en astro.config.mjs (sin barra final)
@@ -78,6 +80,7 @@ export const SITE = {
   formAccessKey: 'a63c5b38-3dc9-4507-907e-694c002428a9',
 
   // Precios
+  priceEstimulacion: 40,
   priceSesion: 55,
   priceFamiliar: 65,
 } as const;
@@ -138,5 +141,13 @@ export const SERVICIOS: Servicio[] = [
     descripcionBreve:
       'Espacio donde cada miembro de la familia puede expresarse y trabajar conjuntamente para encontrar nuevas formas de relacionarse.',
     icono: 'home',
+  },
+  {
+    slug: 'estimulacion-cognitiva-funciones-ejecutivas',
+    titulo: 'Estimulación cognitiva y funciones ejecutivas',
+    subtitulo: 'Entrenar cómo atiendes, recuerdas y te organizas',
+    descripcionBreve:
+      'Sesiones para trabajar la atención, la memoria, la velocidad de procesamiento, la flexibilidad mental y el control de impulsos, con ejercicios adaptados a tu perfil y estrategias para el día a día.',
+    icono: 'focus',
   },
 ];
